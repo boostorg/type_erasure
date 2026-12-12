@@ -8,7 +8,9 @@
 //
 // $Id$
 
-#define BOOST_TYPE_ERASURE_SOURCE
+#ifndef BOOST_TYPE_ERASURE_SOURCE
+# define BOOST_TYPE_ERASURE_SOURCE
+#endif
 
 #include <boost/type_erasure/register_binding.hpp>
 #include <boost/thread/shared_mutex.hpp>
