@@ -7,49 +7,49 @@
 # http://www.boost.org/LICENSE_1_0.txt)
 
 import testing ;
-import-search /boost/config/checks ;
-import config ;
 
-project : requirements <library>/boost/type_erasure//boost_type_erasure ;
+project
+  : requirements
+    <library>/boost/type_erasure//boost_type_erasure
+    <library>/boost/test//boost_unit_test_framework
+;
 
-run test_binding.cpp /boost/test//boost_unit_test_framework ;
-run test_increment.cpp /boost/test//boost_unit_test_framework ;
-run test_add.cpp /boost/test//boost_unit_test_framework ;
-run test_add_assign.cpp /boost/test//boost_unit_test_framework ;
-run test_callable.cpp /boost/test//boost_unit_test_framework ;
-run test_reference.cpp /boost/test//boost_unit_test_framework ;
-run test_construct.cpp /boost/test//boost_unit_test_framework ;
-run test_relaxed.cpp /boost/test//boost_unit_test_framework ;
-run test_assign.cpp /boost/test//boost_unit_test_framework : : :
+run test_binding.cpp ;
+run test_increment.cpp ;
+run test_add.cpp ;
+run test_add_assign.cpp ;
+run test_callable.cpp ;
+run test_reference.cpp ;
+run test_construct.cpp ;
+run test_relaxed.cpp ;
+run test_assign.cpp
+  : : :
   <toolset>gcc,<target-os>windows:<cxxflags>-Wa,-mbig-obj
   <toolset>gcc,<target-os>windows,<variant>debug:<build>no
   ;
-run test_construct_ref.cpp /boost/test//boost_unit_test_framework ;
-run test_construct_cref.cpp /boost/test//boost_unit_test_framework ;
-run test_any_cast.cpp /boost/test//boost_unit_test_framework ;
-run test_binding_of.cpp /boost/test//boost_unit_test_framework ;
-run test_typeid_of.cpp /boost/test//boost_unit_test_framework ;
-run test_nested.cpp /boost/test//boost_unit_test_framework ;
-run test_less.cpp /boost/test//boost_unit_test_framework ;
-run test_equal.cpp /boost/test//boost_unit_test_framework ;
-run test_negate.cpp /boost/test//boost_unit_test_framework ;
-run test_dereference.cpp /boost/test//boost_unit_test_framework ;
-run test_subscript.cpp /boost/test//boost_unit_test_framework ;
-run test_forward_iterator.cpp /boost/test//boost_unit_test_framework ;
-run test_tuple.cpp /boost/test//boost_unit_test_framework ;
-run test_stream.cpp /boost/test//boost_unit_test_framework ;
-run test_deduced.cpp /boost/test//boost_unit_test_framework ;
-run test_same_type.cpp /boost/test//boost_unit_test_framework ;
-run test_member.cpp /boost/test//boost_unit_test_framework ;
-run test_null.cpp /boost/test//boost_unit_test_framework ;
-run test_free.cpp /boost/test//boost_unit_test_framework ;
-run test_is_empty.cpp /boost/test//boost_unit_test_framework ;
-run test_dynamic_any_cast.cpp /boost/test//boost_unit_test_framework /boost/type_erasure//boost_type_erasure ;
-run test_limits.cpp /boost/test//boost_unit_test_framework
+run test_construct_ref.cpp ;
+run test_construct_cref.cpp ;
+run test_any_cast.cpp ;
+run test_binding_of.cpp ;
+run test_typeid_of.cpp ;
+run test_nested.cpp ;
+run test_less.cpp ;
+run test_equal.cpp ;
+run test_negate.cpp ;
+run test_dereference.cpp ;
+run test_subscript.cpp ;
+run test_forward_iterator.cpp ;
+run test_tuple.cpp ;
+run test_stream.cpp ;
+run test_deduced.cpp ;
+run test_same_type.cpp ;
+run test_member.cpp ;
+run test_null.cpp ;
+run test_free.cpp ;
+run test_is_empty.cpp ;
+run test_dynamic_any_cast.cpp ;
+run test_limits.cpp
   : requirements
-    [ config.requires cxx11_rvalue_references
-                      cxx11_template_aliases
-                      cxx11_variadic_templates ]
     <toolset>msvc-12.0:<build>no
     <toolset>msvc-14.0:<build>no
   ;
