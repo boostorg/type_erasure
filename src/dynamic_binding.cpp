@@ -13,8 +13,9 @@
 #endif
 
 #include <boost/type_erasure/register_binding.hpp>
-#include <boost/thread/shared_mutex.hpp>
-#include <boost/thread/lock_types.hpp>
+#include <boost/compat/shared_mutex.hpp>
+#include <boost/compat/shared_lock.hpp>
+#include <mutex>
 #include <map>
 #include <utility>
 
@@ -24,7 +25,7 @@ using ::boost::type_erasure::detail::key_type;
 using ::boost::type_erasure::detail::value_type;
 
 typedef ::std::map<key_type, void(*)()> map_type;
-typedef ::boost::shared_mutex mutex_type;
+typedef ::boost::compat::shared_mutex mutex_type;
 
 // std::pair can have problems on older implementations
 // when it tries to use the copy constructor of the mutex.
@@ -43,13 +44,13 @@ data_type * get_data() {
 
 BOOST_TYPE_ERASURE_DECL void boost::type_erasure::detail::register_function_impl(const key_type& key, value_type fn) {
     ::data_type * data = ::get_data();
-    ::boost::unique_lock<mutex_type> lock(data->second);
+    ::std::unique_lock<mutex_type> lock(data->second);
     data->first.insert(std::make_pair(key, fn));
 }
 
 BOOST_TYPE_ERASURE_DECL value_type boost::type_erasure::detail::lookup_function_impl(const key_type& key) {
     ::data_type * data = ::get_data();
-    ::boost::shared_lock<mutex_type> lock(data->second);
+    ::boost::compat::shared_lock<mutex_type> lock(data->second);
     ::map_type::const_iterator pos = data->first.find(key);
     if(pos != data->first.end()) {
         return pos->second;

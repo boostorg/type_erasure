@@ -31,8 +31,10 @@ target_link_libraries(boost_type_erasure
     Boost::typeof
     Boost::vmd
   PRIVATE
-    Boost::thread
+    Boost::compat
 )
+
+target_compile_features(boost_type_erasure PUBLIC cxx_std_11)
 
 target_compile_definitions(boost_type_erasure
   PUBLIC BOOST_TYPE_ERASURE_NO_LIB

@@ -22,7 +22,7 @@ constant boost_dependencies :
     ;
 
 constant boost_dependencies_private :
-    /boost/thread//boost_thread
+    /boost/compat//boost_compat
     ;
 
 project /boost/type_erasure ;
